@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RimoEva | Evaluaciones de desempeño</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <div class="login-hero">
+      <span class="hero-kicker">Prototipo funcional · MVP</span>
+      <h1>RimoEva con un flujo completo.</h1>
+      <p>El administrador diseña plantillas, abre ciclos y asigna empleados. Cada empleado completa su autoevaluación, guarda avances y la envía para revisión.</p>
+      <div class="flow-preview">
+        <div class="flow-step"><strong>1. Plantilla</strong><span>Secciones, competencias y preguntas reutilizables.</span></div>
+        <div class="flow-step"><strong>2. Ciclo</strong><span>Periodo, fechas y empleados participantes.</span></div>
+        <div class="flow-step"><strong>3. Respuesta</strong><span>Autoevaluación con guardado automático.</span></div>
+        <div class="flow-step"><strong>4. Seguimiento</strong><span>Progreso, envío, reapertura y cierre.</span></div>
+      </div>
+    </div>
+
+    <div class="login-side">
+      <div class="login-card">
+        <div class="brand"><div class="brand-mark">ED</div><span>Desempeño</span></div>
+        <h2>Iniciar sesión</h2>
+        <p>Usa uno de los accesos de demostración para recorrer ambos lados del sistema.</p>
+
+        <form id="loginForm" class="stack">
+          <div class="field">
+            <label for="loginEmail">Correo electrónico</label>
+            <input id="loginEmail" type="email" value="admin@empresa.com" required />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Contraseña</label>
+            <input id="loginPassword" type="password" value="123456" minlength="6" required />
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Iniciar sesión</button>
+        </form>
+
+        <div class="demo-accounts">
+          <button class="demo-account" type="button" onclick="loginAs('admin')">
+            <strong>Administrador</strong><span>admin@empresa.com</span>
+          </button>
+          <button class="demo-account" type="button" onclick="loginAs('employee')">
+            <strong>Empleado</strong><span>empleado@empresa.com</span>
+          </button>
+        </div>
+        <div class="demo-note">Este archivo es un prototipo frontend. Aún me falta añadirle las DB, y cositas...</div>
+      </div>
+    </div>
+  </section>
+
+  <div id="app" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand"><div class="brand-mark">ED</div><span>RimoEva</span></div>
+        <span id="roleBadge" class="role-badge"></span>
+      </div>
+      <div class="topbar-right">
+        <span id="userChip" class="user-chip"></span>
+        <button class="btn btn-secondary btn-small" type="button" onclick="logout()">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <div id="adminShell" class="admin-layout hidden">
+      <aside class="sidebar">
+        <div class="sidebar-label">Administración</div>
+        <nav class="nav-list">
+          <button id="navDashboard" class="nav-button" onclick="navigateAdmin('dashboard')"><span class="nav-icon">⌂</span>Resumen</button>
+          <button id="navTemplates" class="nav-button" onclick="navigateAdmin('templates')"><span class="nav-icon">▤</span>Plantillas</button>
+          <button id="navCycles" class="nav-button" onclick="navigateAdmin('cycles')"><span class="nav-icon">◷</span>Ciclos</button>
+          <button id="navEmployees" class="nav-button" onclick="navigateAdmin('employees')"><span class="nav-icon">◎</span>Empleados</button>
+          <button id="navTracking" class="nav-button" onclick="navigateAdmin('tracking')"><span class="nav-icon">✓</span>Seguimiento</button>
+        </nav>
+      </aside>
+      <main class="main-content"><div id="adminContent" class="content-width"></div></main>
+    </div>
+
+    <main id="employeeShell" class="employee-main hidden"><div id="employeeContent" class="employee-width"></div></main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden" onclick="backdropClose(event)">
+    <div id="modal" class="modal"></div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
